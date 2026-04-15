@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <p>Clicca il bottone per visualizzare le informazioni di una nuova figura geometrica</p>
+
+    <a asp-controller="Home" asp-action="BottoneClick" class="btn btn-primary">Figura nuova</a>
+</div>
+
+
+
+
+@if (ViewBag.Figura != null)
+{
+    <div class="alert alert-info mt-3">
+        <strong>Figura:</strong> @ViewBag.Figura.Nome<br />
+        <strong>Perimetro:</strong> @ViewBag.Figura.CalcoloPerimetro()<br />
+        <strong>Area:</strong> @ViewBag.Figura.CalcoloArea()
+    </div>
+}
